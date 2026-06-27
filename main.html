@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 id="sidebar-user-name">User Name</h2>
+        <div class="room-list">
+            <button onclick="loadPage('main.html')" class="tab">Devices</button>
+            <button onclick="loadPage('Custom_Device.html')" class="tab">Custom</button>
+            <button onclick="loadPage('rooms.html')" class="tab">Rooms</button>
+            <button onclick="loadPage('account.html')" class="tab">Account</button>
+            <button onclick="loadPage('About_us.html')" class="tab">About us</button>
+            <div class="room-card" id="logoutButton">Logout</div>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header">
+            <h1>All Devices</h1>
+            <p id="deviceCount">Devices</p>
+            <button id="addDeviceButton" class="create-btn">+ Add Device</button>
+        </div>
+
+        <!-- Device list container -->
+        <div id="deviceList"></div> <!-- Devices will be loaded here dynamically -->
+    </main>
+
+    <!-- Add Device Modal -->
+    <div id="deviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModalBtn">&times;</span>
+            <h2>Select Device Type</h2>
+            <button id="lightButton" class="create-btn">Light</button>
+            <button id="remoteButton" class="create-btn">Remote</button>
+    
+            <!-- Input field for device name, initially hidden -->
+            <div id="deviceNameSection" style="display: none;">
+                <h3>Enter Device Name</h3>
+                <p><input type="text" id="deviceName" placeholder="Enter device name" required></p>
+                <button id="addDeviceBtn" class="create-btn">Add Device</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Linking to the external JavaScript file -->
+    <script type="module" src="main.js"></script>
+    <script type="module" src="theme.js"></script>
+
+</body>
+</html>

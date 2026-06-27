@@ -1,0 +1,411 @@
+/* Reset and General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body Background */
+body {
+    display: flex;
+    background-color: #f1f5f9;
+    color: #444;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(45deg, #1713ff, #a00505); /* Applied gradient */
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    border-radius: 0 15px 15px 0;
+}
+
+.sidebar h2 {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+
+/* Tabs */
+.tabs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    background-color: #5c6f90;
+    color: #e0e7ff;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.tab.active,
+.tab:hover {
+    background-color: #4a5d7a;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Room List */
+.room-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.room-card {
+    background-color: #3b4e65;
+    padding: 15px;
+    border-radius: 10px;
+    color: #c8d1e0;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.room-card:hover {
+    background-color: #546d8a;
+    color: #ffffff;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.header {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    /* color: #2f3b52;  */
+}
+
+.status-bar {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.create-btn {
+    padding: 12px 25px;
+    font-size: 0.8rem; /* Add unit to font-size */
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 0; /* Consider removing or adjusting negative margin */
+}
+
+
+.create-btn:hover,
+.create-btn:focus {
+    background-color: #0056b3;
+}
+
+/* Modal background */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 10; /* Stay on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dim background */
+}
+
+/* Modal content */
+.modal-content {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%; /* Responsive width */
+    max-width: 400px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #2f3b52;
+}
+
+.modal-content button {
+    padding: 12px 25px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.close {
+    
+    color: rgb(0, 0, 0);
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    background-color: #d32f2f;
+}
+
+/* Device Grid and Cards */
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 5px;
+}
+
+/* General styling for the device cards */
+.device-card {
+    width: 160px;
+    height: 130px;
+    background-color: #333;
+    color: white;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    display: inline-block;
+    vertical-align: top;
+    text-align: center;
+    position: relative; /* Enable positioning for child elements */
+}
+
+/* Add hover effect for better UI */
+.device-card:hover {
+    transform: scale(1.05);
+}
+
+/* Inside card: name and status */
+.device-card .device-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.device-card .device-status {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.device-card .switch {
+    margin-top: 10px;
+}
+
+/* Toggle Switch */
+/* Custom Switch Styles */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(14px);
+}
+
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}
+
+.settings-icon {
+    position: absolute;
+    top: 5px; /* Adjust spacing from top */
+    right: 5px; /* Adjust spacing from right */
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: white; /* Match the card color */
+}
+
+.settings-icon:hover {
+    color: #ffcc00; /* Optional: Highlight on hover */
+}
+
+.settings-menu {
+    position: absolute;
+    top: 30px; /* Below the settings icon */
+    right: 10px; /* Aligned with the icon */
+    background-color: #444;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    z-index: 1000;
+    display: none; /* Initially hidden */
+}
+
+.settings-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.settings-menu ul li {
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.settings-menu ul li:hover {
+    background-color: #555;
+    border-radius: 4px;
+}
+
+/* Style for the Change Password Button */
+.change-password-btn {
+    padding: 12px 25px; /* Padding for the button */
+    font-size: 0.8rem; /* Font size */
+    color: #ffffff; /* White text */
+    background-color: #445777; /* Blue background */
+    border: none; /* Remove default border */
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s ease; /* Smooth background color transition */
+    margin-bottom: 0; /* Adjust as needed */
+    margin-top: 20px; /* Add margin to push it down (adjust the value as needed) */
+}
+
+.change-password-btn:hover,
+.change-password-btn:focus {
+    background-color: #22354d; /* Darker blue when hovered or focused */
+    outline: none; /* Remove default focus outline */
+}
+
+/* Style for the username displayed in the sidebar */
+#sidebar-user-name {
+    color: #161b1d; /* Change to your desired color (Tomato in this example) */
+}
+
+
+/* Button styling */
+#theme-toggle {
+    margin: 10px;
+    padding: 10px 20px;
+    background: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* Default theme */
+body {
+    --background-color: #ffffff;
+    --text-color: #000000;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+}
+
+/* Dark mode */
+body.dark-mode {
+    --background-color: #000000;
+    --text-color: #000000;
+}
+
+.sidebar {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* Modal styles */
+#messageModal {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+#messageModal div {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* Light theme */
+body.light-theme .header {
+    color: #000000; /* Black text for light theme */
+}
+
+/* Dark theme */
+body.dark-theme .header {
+    color: #ffffff; /* White text for dark theme */
+
+}
+

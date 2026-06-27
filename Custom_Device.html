@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 id="sidebar-user-name">User Name</h2>
+        <div class="room-list">
+            <button onclick="loadPage('main.html')" class="tab">Devices</button>
+            <button onclick="loadPage('Custom_Device.html')" class="tab">Custom</button>
+            <button onclick="loadPage('rooms.html')" class="tab">Rooms</button>
+            <button onclick="loadPage('account.html')" class="tab">Account</button>
+            <button onclick="loadPage('About_us.html')" class="tab">About us</button>
+            <div class="room-card" id="logoutButton">Logout</div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header">
+            <h1>Custom Device</h1>
+            <p id="deviceCount">Devices</p>
+        </div>
+
+        <!-- Device list container -->
+        <div id="deviceList" class="device-grid">
+            <!-- Devices will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Modal for Device Customization -->
+    <div id="deviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Customize Device</h3>
+            <div id="deviceOptions">
+                <!-- Device options will be dynamically loaded here -->
+            </div>
+            <button id="saveBtn" class="create-btn">Save</button>
+        </div>
+    </div>
+
+    <!-- Firebase and Script -->
+    <script type="module" src="Custom_Device.js"></script>
+    <script type="module" src="theme.js"></script>
+
+</body>
+</html>

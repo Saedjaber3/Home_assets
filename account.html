@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Information</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="account.js"></script>
+
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 id="sidebar-user-name">User Name</h2>
+        <div class="room-list">
+            <button id="devicesButton" class="tab">Devices</button>
+            <button id="CustomButton" class="tab">Custom</button>
+            <button id="roomButton" class="tab">Rooms</button>
+            <button id="accountButton" class="tab">Account</button>
+            <button id="aboutUsButton" class="tab">About us</button>
+            <div class="room-card" id="logoutButton">Logout</div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <h1>Account Information</h1>
+        <div id="user-info">
+            <h2>User Information:</h2>
+            <p>Name: <span id="user-name">Loading...</span></p>
+            <p>Email: <span id="user-email">Loading...</span></p>
+            <button id="changePasswordButton" class="change-password-btn">Change Password</button>
+            <button id="themeToggleButton" class="theme-toggle-btn">Switch to Dark Mode</button>
+        </div>
+    </main>
+
+    <!-- Custom Modal for Messages -->
+    <div id="messageModal" style="display:none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.4);">
+        <div style="background-color: #fefefe; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 400px; border-radius: 10px; text-align: center;">
+            <span id="closeModal" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <p id="modalMessage" style="font-size: 18px;"></p>
+        </div>
+    </div>
+</body>
+</html>

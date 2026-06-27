@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Auth Example</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="square">
+        <i style="--clr:#0700cd;"></i>
+		<i style="--clr:#470067;"></i>
+		<i style="--clr:#6b002f;"></i>
+        <div class="login">
+            <h2>Register</h2>
+            <div class="inputBx">
+                <input type="email" id="registerEmail" placeholder="Email" required>
+            </div>
+            <div class="inputBx">
+                <input type="password" id="registerPassword" placeholder="Password" required>
+            </div>
+            <div class="inputBx">
+                <input type="submit" id="registerButton" value="Register">
+            </div>
+            <div class="inputBx">
+                <input type="submit" id="loginButton" value="Back to login">
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.3.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.3.1/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+        apiKey: "AIzaSyBE_Ks0ICtdC1a6tf0bk97XBt19BXcFU5M",
+        authDomain: "oraatich.firebaseapp.com",
+        databaseURL: "https://oraatich-default-rtdb.firebaseio.com",
+        projectId: "oraatich",
+        storageBucket: "oraatich.firebasestorage.app",
+        messagingSenderId: "508682273326",
+        appId: "1:508682273326:web:627edeb3d7b41bb3e615bf",
+        measurementId: "G-66B70YB4J7"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Register function
+        function register() {
+            const email = document.getElementById("registerEmail").value;
+            const password = document.getElementById("registerPassword").value;
+
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    console.log("User registered:", userCredential.user);
+                    alert("Registration successful!");
+                })
+                .catch((error) => {
+                    console.error("Registration failed:", error.message);
+                    alert("Registration failed: " + error.message);
+                });
+        }
+
+        // Back to login function
+        function goToLogin() {
+            window.location.href = 'login.html';
+        }
+
+        // Bind the event listeners
+        document.getElementById("registerButton").addEventListener("click", register);
+        document.getElementById("loginButton").addEventListener("click", goToLogin);
+    </script>
+</body>
+</html>
